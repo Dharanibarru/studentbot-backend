@@ -1,5 +1,3 @@
-Student Service Bot AI (Local MongoDB)
-=====================================
 
 What's included:
 - backend/ : Node.js + Express + Mongoose backend
