@@ -28,7 +28,9 @@ export default function App() {
   const fetchChats = async () => {
     if (!user) return;
     try {
-      const res = await axios.get(`http://localhost:5000/api/chat/${user.id}`);
+      const res = await axios.get(
+        `${process.env.REACT_APP_API_URL}/api/chat/${user.id}`
+      );
       setChatHistory(res.data);
     } catch (err) {
       console.error(err);
@@ -37,8 +39,11 @@ export default function App() {
 
   const handleNewChat = async () => {
     try {
-      const res = await axios.post('http://localhost:5000/api/chat/new', { userId: user.id });
-      setChatHistory(prev => [res.data, ...prev]);
+      const res = await axios.post(
+        `${process.env.REACT_APP_API_URL}/api/chat/new`,
+        { userId: user.id }
+      );
+      setChatHistory((prev) => [res.data, ...prev]);
       setActiveChat(res.data._id);
       setView('chat');
     } catch (err) {
@@ -66,22 +71,32 @@ export default function App() {
   }
 
   return (
-    <div className="app" style={{ display: 'flex', height: '100vh', fontFamily: 'Inter, sans-serif' }}>
+    <div
+      className="app"
+      style={{ display: 'flex', height: '100vh', fontFamily: 'Inter, sans-serif' }}
+    >
       {/* Sidebar */}
-      <div className="sidebar" style={{
-        width: '260px',
-        background: 'linear-gradient(180deg, #0b4a6f 0%, #062d46 100%)',
-        color: '#fff',
-        padding: '20px',
-        display: 'flex',
-        flexDirection: 'column',
-        boxShadow: '2px 0 8px rgba(0,0,0,0.15)'
-      }}>
+      <div
+        className="sidebar"
+        style={{
+          width: '260px',
+          background: 'linear-gradient(180deg, #0b4a6f 0%, #062d46 100%)',
+          color: '#fff',
+          padding: '20px',
+          display: 'flex',
+          flexDirection: 'column',
+          boxShadow: '2px 0 8px rgba(0,0,0,0.15)',
+        }}
+      >
         <h2 style={{ textAlign: 'center', marginBottom: '20px' }}>Student Bot</h2>
 
-        <button onClick={() => setView('chat')} style={btnStyle}>Chatbot</button>
+        <button onClick={() => setView('chat')} style={btnStyle}>
+          Chatbot
+        </button>
         {user.role === 'admin' && (
-          <button onClick={() => setView('admin')} style={btnStyle}>Admin Panel</button>
+          <button onClick={() => setView('admin')} style={btnStyle}>
+            Admin Panel
+          </button>
         )}
         <button
           onClick={() => {
@@ -96,17 +111,28 @@ export default function App() {
 
         {/* History Section */}
         <div style={{ marginTop: '30px', flex: 1, overflowY: 'auto' }}>
-          <h4 style={{ color: '#fff', borderBottom: '1px solid rgba(255,255,255,0.3)', paddingBottom: '6px' }}>Chat History</h4>
-          <button onClick={handleNewChat} style={{
-            width: '100%',
-            marginTop: '10px',
-            padding: '10px',
-            borderRadius: '8px',
-            background: '#1c74a6',
-            color: '#fff',
-            border: 'none',
-            cursor: 'pointer'
-          }}>
+          <h4
+            style={{
+              color: '#fff',
+              borderBottom: '1px solid rgba(255,255,255,0.3)',
+              paddingBottom: '6px',
+            }}
+          >
+            Chat History
+          </h4>
+          <button
+            onClick={handleNewChat}
+            style={{
+              width: '100%',
+              marginTop: '10px',
+              padding: '10px',
+              borderRadius: '8px',
+              background: '#1c74a6',
+              color: '#fff',
+              border: 'none',
+              cursor: 'pointer',
+            }}
+          >
             + New Chat
           </button>
 
@@ -114,7 +140,7 @@ export default function App() {
             {chatHistory.length === 0 ? (
               <p style={{ color: '#ccc', fontSize: '0.9rem' }}>No chats yet.</p>
             ) : (
-              chatHistory.map(chat => (
+              chatHistory.map((chat) => (
                 <div
                   key={chat._id}
                   onClick={() => {
@@ -125,10 +151,11 @@ export default function App() {
                     padding: '8px 10px',
                     marginBottom: '6px',
                     borderRadius: '6px',
-                    background: activeChat === chat._id ? '#1c74a6' : 'rgba(255,255,255,0.1)',
+                    background:
+                      activeChat === chat._id ? '#1c74a6' : 'rgba(255,255,255,0.1)',
                     cursor: 'pointer',
                     color: activeChat === chat._id ? '#fff' : '#e2e2e2',
-                    transition: 'all 0.2s ease'
+                    transition: 'all 0.2s ease',
                   }}
                 >
                   {chat.title || 'Untitled Chat'}
@@ -157,5 +184,5 @@ const btnStyle = {
   color: '#fff',
   border: 'none',
   cursor: 'pointer',
-  fontSize: '0.95rem'
+  fontSize: '0.95rem',
 };

@@ -23,7 +23,7 @@ export default function Chatbot({ user, chatId }) {
 
   const loadChat = async (id) => {
     try {
-      const res = await axios.get(`http://localhost:5000/api/chat/view/${id}`);
+      const res = await axios.get(`${process.env.REACT_APP_API_URL}/api/chat/view/${id}`);
       setMessages(res.data.messages);
     } catch (err) {
       console.error(err);
@@ -38,7 +38,7 @@ export default function Chatbot({ user, chatId }) {
     setInput('');
 
     try {
-      const res = await axios.post('http://localhost:5000/api/chat/message', {
+      const res = await axios.post(`${process.env.REACT_APP_API_URL}/api/chat/message`, {
         chatId: activeChatId,
         userId: user.id,
         message: input,
