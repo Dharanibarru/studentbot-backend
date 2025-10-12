@@ -9,7 +9,6 @@
     "axios": "^1.4.0"
   },
   "scripts": {
-    "prebuild": "chmod +x node_modules/.bin/react-scripts",
     "start": "react-scripts start",
     "build": "react-scripts build"
   },
