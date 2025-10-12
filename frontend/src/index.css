@@ -1,0 +1,243 @@
+/* Global Reset & Typography */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+  background: #f4f7fb;
+  color: #222;
+}
+
+/* Center container for login/register screens */
+.center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #c9e8ff, #e4f5ff);
+}
+
+/* App Layout */
+.app {
+  display: flex;
+  height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 240px;
+  background: linear-gradient(180deg, #0b4a6f, #0f5c8f);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 2px 0 6px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar h2 {
+  margin-top: 0;
+  color: #fff;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+.sidebar button {
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: #ffffff22;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.sidebar button:hover {
+  background: #ffffff44;
+  transform: scale(1.03);
+}
+
+/* Main content area */
+.main {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+  background: #f6f8fb;
+}
+
+/* Chatbot container */
+.chat-window {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  height: 70vh;
+  overflow-y: auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  animation: fadeIn 0.3s ease;
+}
+
+/* Input area */
+.input-row {
+  margin-top: 16px;
+  display: flex;
+  gap: 8px;
+}
+
+.input-row input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+}
+
+.input-row button {
+  padding: 10px 16px;
+  background: #0b4a6f;
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s ease;
+}
+
+.input-row button:hover {
+  background: #106499;
+}
+
+/* Chat bubbles */
+.msg {
+  margin: 10px 0;
+}
+
+.msg .from {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+
+.user-bubble {
+  background: #d8f5e5;
+  padding: 10px 14px;
+  display: inline-block;
+  border-radius: 14px;
+  max-width: 70%;
+}
+
+.bot-bubble {
+  background: #e6efff;
+  padding: 10px 14px;
+  display: inline-block;
+  border-radius: 14px;
+  max-width: 70%;
+}
+
+/* Auth Forms (Login/Register) */
+.form {
+  background: white;
+  padding: 32px 28px;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  width: 380px;
+  animation: slideUp 0.3s ease;
+}
+
+.form h2 {
+  margin-top: 0;
+  text-align: center;
+  color: #0b4a6f;
+}
+
+label {
+  display: block;
+  margin-top: 14px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #333;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus {
+  border-color: #0b4a6f;
+  box-shadow: 0 0 0 3px rgba(11, 74, 111, 0.1);
+  outline: none;
+}
+
+/* Buttons inside forms */
+.form button {
+  width: 100%;
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: #0b4a6f;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.form button:hover {
+  background: #106499;
+}
+
+.form .secondary {
+  background: #f1f1f1;
+  color: #333;
+  margin-top: 8px;
+}
+
+.form .secondary:hover {
+  background: #e3e3e3;
+}
+
+/* Small text (login/register links) */
+.small {
+  font-size: 0.85rem;
+  color: #666;
+  margin-top: 12px;
+  text-align: center;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Scrollbar tweaks for a clean look */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #c3d9eb;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #a7c5dc;
+}
