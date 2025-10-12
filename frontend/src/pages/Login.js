@@ -8,7 +8,11 @@ export default function Login({ onLogin, switchToRegister }) {
   const submit = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post('http://localhost:5000/api/auth/login', { username, password });
+      const res = await axios.post(
+        `${process.env.REACT_APP_API_URL}/api/auth/login`,
+        { username, password } // ✅ send login credentials here
+      );
+
       if (res.data.user) {
         localStorage.setItem('user', JSON.stringify(res.data.user));
         onLogin(res.data.user);
@@ -36,7 +40,7 @@ export default function Login({ onLogin, switchToRegister }) {
             padding: '10px',
             borderRadius: '6px',
             border: '1px solid #ccc',
-            marginBottom: '10px'
+            marginBottom: '10px',
           }}
         />
 
@@ -52,7 +56,7 @@ export default function Login({ onLogin, switchToRegister }) {
             padding: '10px',
             borderRadius: '6px',
             border: '1px solid #ccc',
-            marginBottom: '16px'
+            marginBottom: '16px',
           }}
         />
 
@@ -67,7 +71,7 @@ export default function Login({ onLogin, switchToRegister }) {
               color: '#fff',
               border: 'none',
               cursor: 'pointer',
-              fontWeight: 500
+              fontWeight: 500,
             }}
           >
             Login
@@ -85,7 +89,7 @@ export default function Login({ onLogin, switchToRegister }) {
               color: '#0b4a6f',
               border: '1px solid #bcd2e3',
               cursor: 'pointer',
-              fontWeight: 500
+              fontWeight: 500,
             }}
           >
             Register
